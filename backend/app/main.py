@@ -76,6 +76,8 @@ Code:
 
         return {"feedback": review_output or "No feedback from model."}
 
+    except HTTPException:
+        raise
     except Exception as e:
         print("❌ Backend Error:", e)
         raise HTTPException(status_code=500, detail=str(e))
