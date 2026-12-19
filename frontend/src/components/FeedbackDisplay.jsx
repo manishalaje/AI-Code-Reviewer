@@ -1,7 +1,5 @@
 // frontend/src/components/FeedbackDisplay.jsx
 import React, { useState } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { motion } from "framer-motion";
 import { Copy, ChevronDown, ChevronUp } from "lucide-react";
 
@@ -78,7 +76,7 @@ export default function FeedbackDisplay({ feedback, onBack, showToast }) {
 
             {expanded && (
               <div id={`section-${i}`} className="mt-3 prose prose-invert max-w-none text-cyan-100">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{s.body}</ReactMarkdown>
+                <pre className="whitespace-pre-wrap break-words font-sans leading-7">{s.body}</pre>
               </div>
             )}
           </div>
