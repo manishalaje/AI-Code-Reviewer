@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import { UploadCloud, Loader2, FilePlus } from "lucide-react";
 import CodePreview from "./CodePreview";
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+
 /**
 Props:
 - setLoading(fn)
@@ -80,7 +82,7 @@ export default function UploadForm({ setLoading, onUploadResult, showToast }) {
       const form = new FormData();
       form.append("file", file);
 
-      const resp = await fetch("http://127.0.0.1:8000/upload", {
+      const resp = await fetch(`${API_BASE_URL}/upload`, {
         method: "POST",
         body: form,
       });
